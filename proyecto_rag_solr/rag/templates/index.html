@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Buscador RAG con Solr + LLM</title>
+  <script src="/static/script.js" defer></script>
+    <!-- Estilo copiado de la App_Buscador para mostrar los documentos igual -->
+  <style>
+    mark { background: #fff1a8; }
+    .doc { border-bottom: 1px solid #ddd; padding: .8rem 0; }
+    .doc h3 { margin: 0 0 .2rem; font-size: 1.05rem; }
+    .info { color: rgb(0, 0, 255); font-size: .85rem; margin-bottom: .4rem; }
+    .doc p { margin: 0; }
+  </style>
+</head>
+<body>
+  <h1>Pregúntale al sistema RAG</h1>
+  <input type="text" id="query" placeholder="Escribe tu pregunta" size="60">
+  <button onclick="sendQuery()">Consultar</button>
+  <h2>Respuesta:</h2>
+  <pre id="response" style="white-space: pre-wrap;"></pre>
+    <!-- Aquí se pintan los documentos que ha devuelto la App_Buscador -->
+  <h2>Documentos recuperados:</h2>
+  <div id="docs"></div>
+
+  <div id="debug-section" style="display: none; margin-top: 24px; padding: 12px; border: 1px solid #ccc; background: #f8f8f8;">
+    <h2>Modo TEST (Debug)</h2>
+    <h3>Contexto:</h3>
+    <pre id="debug-context" style="white-space: pre-wrap;"></pre>
+    <h3>Prompt:</h3>
+    <pre id="debug-prompt" style="white-space: pre-wrap;"></pre>
+    <h3>Respuesta del modelo:</h3>
+    <pre id="debug-answer" style="white-space: pre-wrap;"></pre>
+  </div>
+</body>
+</html>
